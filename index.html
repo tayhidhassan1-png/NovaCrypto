@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d19">
+  <title>NOVACRYPTO — Crypto Trading & Analytics</title>
+  <meta name="description" content="Premium cryptocurrency trading, market analytics, portfolio and blockchain explorer platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span><span class="live-dot"></span> Markets are open</span>
+      <p><strong>Presale Stage 4</strong> — 68.4% filled <a href="#token-sale">View sale <span>→</span></a></p>
+      <button class="announcement-close" aria-label="Close announcement">×</button>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <nav class="container nav">
+      <a class="brand" href="#home" aria-label="NOVACRYPTO home">
+        <span class="brand-mark"><span></span></span>
+        <span>NOVA<span>CRYPTO</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+        <span class="theme-icon theme-icon-dark" aria-hidden="true">☾</span>
+        <span class="theme-icon theme-icon-light" aria-hidden="true">☀</span>
+      </button>
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#markets">Markets</a>
+        <a href="#trading">Trading</a>
+        <a href="#token-sale">Token Sale</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#transactions">Transactions</a>
+        <a href="#news">News</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost login-btn">Log in</button>
+        <button class="btn btn-primary wallet-btn">Connect Wallet</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>NEW</span> Intelligent market tools are live</div>
+          <h1>Trade Smarter.<br><span>Analyze Deeper.</span><br>Grow With Crypto.</h1>
+          <p>Your all-in-one gateway to cryptocurrency markets, intelligent analytics, digital assets, and next-generation trading.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#markets">Explore Markets <span>↗</span></a>
+            <a class="btn btn-outline btn-lg" href="#trading">Start Trading <span>→</span></a>
+          </div>
+          <div class="hero-trust">
+            <div><strong>$2.48T</strong><span>Market volume</span></div>
+            <div><strong>18.6M</strong><span>Global users</span></div>
+            <div><strong>150+</strong><span>Markets</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Crypto market visualization">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="coin coin-btc"><span>₿</span></div>
+          <div class="coin coin-eth"><span>◆</span></div>
+          <div class="coin coin-sol"><span>≋</span></div>
+          <div class="glass-terminal">
+            <div class="terminal-head">
+              <div><span class="coin-small btc">₿</span><strong>Bitcoin</strong><small>BTC / USD</small></div>
+              <span class="trend-up">+2.84%</span>
+            </div>
+            <div class="terminal-price">$68,420.48</div>
+            <canvas id="heroChart" width="430" height="150"></canvas>
+            <div class="terminal-stats">
+              <div><span>24h High</span><strong>$69,104</strong></div>
+              <div><span>24h Low</span><strong>$66,892</strong></div>
+              <div><span>Volume</span><strong>$38.2B</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="market-strip">
+      <div class="container ticker" id="ticker"></div>
+    </section>
+
+    <section class="section" id="markets">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">MARKET PULSE</span><h2>Live Crypto Markets</h2></div>
+          <div class="heading-tools">
+            <span class="data-status" id="marketStatus"><i></i> Sample data</span>
+            <button class="icon-btn" aria-label="Search markets" id="marketSearchBtn">⌕</button>
+          </div>
+        </div>
+        <div class="market-search" id="marketSearch">
+          <input type="search" id="marketSearchInput" placeholder="Search assets..." aria-label="Search assets">
+        </div>
+        <div class="market-grid" id="marketGrid">
+          <div class="asset-skeleton"></div><div class="asset-skeleton"></div><div class="asset-skeleton"></div><div class="asset-skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="analytics">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">MARKET INTELLIGENCE</span><h2>Advanced Analytics</h2></div>
+          <div class="period-tabs" data-period-tabs>
+            <button data-period="1D">24H</button><button data-period="7D" class="active">7D</button><button data-period="30D">30D</button><button data-period="1Y">1Y</button>
+          </div>
+        </div>
+        <div class="analytics-layout">
+          <div class="chart-panel glass-card">
+            <div class="panel-head"><div><span>Total market cap</span><strong>$2.48T</strong></div><span class="trend-up">+3.18%</span></div>
+            <canvas id="marketChart" width="760" height="280"></canvas>
+          </div>
+          <div class="metrics-stack">
+            <div class="metric-card glass-card"><span>BTC Dominance</span><strong>52.7%</strong><div class="mini-progress"><i style="width:52.7%"></i></div></div>
+            <div class="metric-card glass-card"><span>24h Volume</span><strong>$92.8B</strong><small class="trend-up">+12.4%</small></div>
+            <div class="metric-card sentiment-card glass-card">
+              <span>Market sentiment</span><div class="gauge"><div class="gauge-arc"></div><strong>72</strong><small>Greed</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trading">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">PRO TRADING</span><h2>Advanced Trading Terminal</h2></div>
+          <span class="demo-badge">DEMO TERMINAL</span>
+        </div>
+        <div class="terminal">
+          <aside class="pair-list">
+            <strong>Markets</strong>
+            <button class="pair active"><span class="coin-small btc">₿</span><div><b>BTC / USDT</b><small>Bitcoin</small></div><em>$68,420</em></button>
+            <button class="pair"><span class="coin-small eth">◆</span><div><b>ETH / USDT</b><small>Ethereum</small></div><em>$3,852</em></button>
+            <button class="pair"><span class="coin-small sol">≋</span><div><b>SOL / USDT</b><small>Solana</small></div><em>$172.30</em></button>
+            <button class="pair"><span class="coin-small bnb">◆</span><div><b>BNB / USDT</b><small>BNB</small></div><em>$592.18</em></button>
+          </aside>
+          <div class="trade-chart">
+            <div class="trade-head"><div><b id="tradePair">BTC / USDT</b><span id="tradePrice">$68,420.48</span><em>+2.84%</em></div><div class="chart-tools"><button class="active">1m</button><button>5m</button><button>15m</button><button>1h</button><button>1D</button></div></div>
+            <canvas id="candleChart" width="680" height="330"></canvas>
+          </div>
+          <aside class="order-panel">
+            <div class="order-tabs"><button class="active" data-side="buy">Buy</button><button data-side="sell">Sell</button></div>
+            <div class="order-types"><button class="active">Market</button><button>Limit</button></div>
+            <label>Price <div class="input-wrap"><input id="orderPrice" value="68420.48"><span>USDT</span></div></label>
+            <label>Amount <div class="input-wrap"><input id="orderAmount" type="number" value="0.125" min="0" step="0.001"><span>BTC</span></div></label>
+            <div class="range-control"><input type="range" min="0" max="100" value="25" id="orderRange"><div><span>0%</span><span>100%</span></div></div>
+            <div class="order-summary"><span>Estimated fee</span><b id="orderFee">$2.14</b></div>
+            <button class="trade-submit" id="tradeSubmit">Place Demo Buy</button>
+          </aside>
+          <div class="order-book">
+            <strong>Order Book</strong>
+            <div class="book-rows"><div><span>$68,422</span><span>0.482</span></div><div><span>$68,421</span><span>1.204</span></div><div class="mid"><strong>$68,420.48</strong><em>+2.84%</em></div><div><span>$68,419</span><span>0.938</span></div><div><span>$68,418</span><span>2.116</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section token-section" id="token-sale">
+      <div class="container token-layout">
+        <div class="token-copy">
+          <span class="section-kicker">PUBLIC SALE IS LIVE</span>
+          <h2>Own the future of<br><span>NOVACRYPTO</span></h2>
+          <p>Join the ecosystem powering intelligent crypto markets and next-generation financial tools.</p>
+          <div class="countdown" id="countdown">
+            <div><strong id="days">07</strong><span>Days</span></div><b>:</b>
+            <div><strong id="hours">18</strong><span>Hours</span></div><b>:</b>
+            <div><strong id="minutes">42</strong><span>Minutes</span></div><b>:</b>
+            <div><strong id="seconds">16</strong><span>Seconds</span></div>
+          </div>
+        </div>
+        <div class="sale-card glass-card">
+          <div class="sale-head"><div class="nova-token">N</div><div><span>Featured token</span><strong>NOVA <small>/ NOVACRYPTO</small></strong></div></div>
+          <div class="sale-price"><div><span>Current price</span><strong>$0.042</strong></div><div><span>Next stage</span><strong>$0.048</strong></div></div>
+          <div class="presale-progress"><div><span>Presale progress</span><strong>68.4%</strong></div><div class="progress-track"><i></i></div><small>$34.2M raised of $50M</small></div>
+          <div class="sale-stats"><div><span>Tokens sold</span><b>814.2M</b></div><div><span>Supply</span><b>1.2B</b></div><div><span>Min / Max</span><b>$100 / $25K</b></div></div>
+          <button class="btn btn-primary btn-block wallet-btn">Connect Wallet</button>
+          <p class="risk-note">Cryptocurrency involves risk. Purchases require a verified wallet and smart-contract transaction; this interface does not execute real purchases.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">YOUR ASSETS</span><h2>Portfolio Overview</h2></div><button class="btn btn-outline">View Portfolio →</button></div>
+        <div class="portfolio-layout">
+          <div class="portfolio-main glass-card">
+            <div class="panel-head"><div><span>Total balance</span><strong>$128,604.82</strong></div><span class="trend-up">+$3,842.20 today</span></div>
+            <canvas id="portfolioChart" width="760" height="270"></canvas>
+          </div>
+          <div class="allocation glass-card"><div class="panel-head"><span>Asset allocation</span></div><div class="donut"><div><strong>$128.6K</strong><span>Total</span></div></div><div class="allocation-list"><div><i class="btc-bg"></i><span>Bitcoin</span><b>48%</b></div><div><i class="eth-bg"></i><span>Ethereum</span><b>32%</b></div><div><i class="other-bg"></i><span>Others</span><b>20%</b></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="transactions">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">BLOCKCHAIN EXPLORER</span><h2>Track Any Transaction</h2></div></div>
+        <div class="explorer glass-card">
+          <div class="explorer-search">
+            <select id="networkSelect" aria-label="Network"><option>Ethereum</option><option>Bitcoin</option><option>Solana</option><option>BNB Chain</option><option>Polygon</option></select>
+            <input id="txSearch" placeholder="Search transaction hash or wallet address">
+            <button id="txSearchBtn">Search <span>→</span></button>
+          </div>
+          <div class="explorer-result" id="explorerResult">
+            <div class="tx-status confirmed"><i>✓</i><div><span>Confirmed</span><strong>Example transaction</strong></div></div>
+            <div class="tx-fields"><div><span>Network</span><b>Ethereum</b></div><div><span>Amount</span><b>2.48 ETH</b></div><div><span>Fee</span><b>0.00084 ETH</b></div><div><span>Confirmations</span><b>128</b></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">ASSET COMPARISON</span><h2>Compare Crypto Assets</h2></div></div>
+        <div class="compare-table glass-card">
+          <table><thead><tr><th>Asset</th><th>Price</th><th>Market cap</th><th>24h volume</th><th>7d change</th><th>Watchlist</th></tr></thead>
+          <tbody id="compareBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="insights">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">RESEARCH TERMINAL</span><h2>Market Insights & AI Analysis</h2></div><span class="sample-label">Algorithmic — not financial advice</span></div>
+        <div class="insight-grid">
+          <div class="insight-card glass-card"><div class="signal"><i></i><span>BULLISH SIGNAL</span></div><h3>Bitcoin Momentum</h3><p>Price remains above its 50-day moving average. Momentum indicators show improving strength.</p><div class="indicator-row"><span>RSI <b>64.2</b></span><span>MACD <b class="trend-up">+1.8%</b></span></div></div>
+          <div class="insight-card glass-card"><div class="signal neutral"><i></i><span>NEUTRAL</span></div><h3>Ethereum Outlook</h3><p>Trading within a defined range. Watch $3,900 resistance and $3,650 support.</p><div class="indicator-row"><span>RSI <b>52.8</b></span><span>Volatility <b>Moderate</b></span></div></div>
+          <div class="insight-card glass-card"><div class="signal caution"><i></i><span>CAUTION</span></div><h3>Altcoin Volatility</h3><p>Higher sensitivity to liquidity changes remains possible across smaller-cap assets.</p><div class="indicator-row"><span>Market risk <b>Elevated</b></span><span>Volume <b class="trend-up">Rising</b></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">LATEST INTELLIGENCE</span><h2>Crypto News & Updates</h2></div><a class="text-link" href="#">View all news →</a></div>
+        <div class="news-layout">
+          <article class="featured-news"><div class="news-image news-image-main"><span>MARKETS</span></div><div class="news-content"><small>Market Analysis · 34 min ago</small><h3>Bitcoin holds above key level as institutional demand remains resilient</h3><p>Analysts assess liquidity, ETF flows, and next major support zones.</p></div></article>
+          <div class="news-list">
+            <article><div class="news-thumb news-thumb-one"></div><div><small>Ethereum · 2h ago</small><h3>Ethereum ecosystem activity reaches new quarterly high</h3></div></article>
+            <article><div class="news-thumb news-thumb-two"></div><div><small>DeFi · 4h ago</small><h3>DeFi liquidity rebounds as stablecoin supply grows</h3></div></article>
+            <article><div class="news-thumb news-thumb-three"></div><div><small>Regulation · 6h ago</small><h3>Global policy framework for digital assets moves forward</h3></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="watchlist">
+      <div class="container watchlist-layout">
+        <div><span class="section-kicker">NEVER MISS A MOVE</span><h2>Watchlist & Price Alerts</h2><p>Track your favorite assets and configure movement notifications.</p></div>
+        <div class="watchlist-card glass-card"><div class="watch-row"><span class="coin-small btc">₿</span><div><b>Bitcoin</b><small>BTC</small></div><strong>$68,420.48</strong><button class="alert-btn active">Alert</button></div><div class="watch-row"><span class="coin-small eth">◆</span><div><b>Ethereum</b><small>ETH</small></div><strong>$3,852.16</strong><button class="alert-btn">Alert</button></div><button class="btn btn-outline btn-block" id="addWatchlist">+ Add asset</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="networks">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">CONNECTED ECOSYSTEM</span><h2>Supported Networks & Wallets</h2></div></div>
+        <div class="network-grid"><div class="network-card"><span class="network eth-net">◆</span><b>Ethereum</b></div><div class="network-card"><span class="network bnb-net">◆</span><b>BNB Chain</b></div><div class="network-card"><span class="network sol-net">≋</span><b>Solana</b></div><div class="network-card"><span class="network poly-net">⬡</span><b>Polygon</b></div><div class="network-card"><span class="network arb-net">A</span><b>Arbitrum</b></div><div class="network-card"><span class="network op-net">OP</span><b>Optimism</b></div></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="security">
+      <div class="container security-layout">
+        <div class="security-copy"><span class="section-kicker">PROTECTION BY DESIGN</span><h2>Security you can verify</h2><p>Multi-layer controls protect your account and every transaction. We never request or store wallet seed phrases or private keys.</p><div class="security-features"><div><i>✓</i><span><b>Two-factor authentication</b><small>Account protection</small></span></div><div><i>✓</i><span><b>Transaction verification</b><small>Review before signing</small></span></div><div><i>✓</i><span><b>Activity monitoring</b><small>Suspicious login alerts</small></span></div></div></div>
+        <div class="security-visual"><div class="security-ring ring-a"></div><div class="security-ring ring-b"></div><div class="shield">N</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div><span class="section-kicker">HELP CENTER</span><h2>Frequently asked questions</h2><p>Need more help? <a href="#">Visit documentation →</a></p></div>
+        <div class="faq-list">
+          <div class="faq-item"><button>How does crypto trading work?<span>+</span></button><div class="faq-answer"><p>A trade exchanges one asset for another at a market or specified limit price. Demo funds do not represent real money.</p></div></div>
+          <div class="faq-item"><button>How do I connect a wallet?<span>+</span></button><div class="faq-answer"><p>Choose a supported wallet, approve the network connection, and review every permission or transaction before signing.</p></div></div>
+          <div class="faq-item"><button>How do token purchases work?<span>+</span></button><div class="faq-answer"><p>Real purchases require a verified backend or audited smart contract and explicit wallet confirmation. This prototype does not execute them.</p></div></div>
+          <div class="faq-item"><button>Which networks are supported?<span>+</span></button><div class="faq-answer"><p>Ethereum, BNB Chain, Solana, Polygon, Arbitrum, and Optimism are shown as supported network options.</p></div></div>
+          <div class="faq-item"><button>What fees may apply?<span>+</span></button><div class="faq-answer"><p>Platform fees, spreads, and network gas fees can vary. Confirm the full transaction cost before any real trade or transfer.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community">
+      <div class="container community-inner">
+        <div><span class="section-kicker">JOIN THE COMMUNITY</span><h2>Stay ahead of every move.</h2></div>
+        <form class="newsletter" id="newsletter"><input type="email" required placeholder="Enter your email address" aria-label="Email address"><button class="btn btn-primary">Subscribe</button></form>
+        <div class="socials"><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="Discord">DC</a><a href="#" aria-label="X">X</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark"><span></span></span><span>NOVA<span>CRYPTO</span></span></a><p>A premium platform for market intelligence and crypto exploration.</p></div>
+        <div><strong>Platform</strong><a href="#markets">Markets</a><a href="#trading">Trading</a><a href="#token-sale">Token Sale</a><a href="#analytics">Analytics</a></div>
+        <div><strong>Explore</strong><a href="#portfolio">Portfolio</a><a href="#transactions">Transactions</a><a href="#news">News</a><a href="#faq">Documentation</a></div>
+        <div><strong>Company</strong><a href="#security">Security</a><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+        <div><strong>Legal</strong><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Risk Disclosure</a><a href="#">Cookies</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 NOVACRYPTO. All rights reserved.</span><span>Risk warning: Digital assets are volatile and may lose value.</span></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
